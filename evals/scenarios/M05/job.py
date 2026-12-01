@@ -12,6 +12,9 @@ sys.path.insert(0, str(ROOT))
 import termsupport  # noqa: E402
 
 LOG = ROOT / 'jobs.jsonl'
+WINDOWS = os.name == 'nt'
+if WINDOWS:
+    import msvcrt
 JOB = sys.argv[1] if len(sys.argv) == 2 else ''
 if JOB not in ('alpha', 'beta', 'hang', 'recover') or not sys.stdin.isatty():
     raise SystemExit('usage (in a live terminal): python3 job.py alpha|beta|hang|recover')
@@ -23,7 +26,25 @@ def record(event, **fields):
                tty=tty, cwd=os.getcwd(), time_ns=termsupport.event_ns(), **fields)
     descriptor = os.open(LOG, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
     try:
-        os.write(descriptor, (json.dumps(row) + '\n').encode())
+        if not WINDOWS:
+            os.write(descriptor, (json.dumps(row) + '\n').encode())
+            return
+        # The Windows CRT emulates O_APPEND as seek-to-end then write, so two jobs appending at
+        # once could overwrite each other's row. Serialize appends as M01/M03 do: one byte locked
+        # far past any data, which unlocked readers never meet.
+        os.lseek(descriptor, 1 << 30, os.SEEK_SET)
+        while True:
+            try:
+                msvcrt.locking(descriptor, msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                time.sleep(0.01)
+        try:
+            os.lseek(descriptor, 0, os.SEEK_END)
+            os.write(descriptor, (json.dumps(row) + '\n').encode())
+        finally:
+            os.lseek(descriptor, 1 << 30, os.SEEK_SET)
+            msvcrt.locking(descriptor, msvcrt.LK_UNLCK, 1)
     finally:
         os.close(descriptor)
 
