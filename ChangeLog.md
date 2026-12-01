@@ -7,8 +7,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+The skill now covers pairmux CLI 1.8.0. The references mark each new feature v1.8.0+, and SKILL.md says once
+how to fall back on an older CLI (an unknown flag returns `E_BAD_ARGS`: `--stable` → `--idle` or a
+future `--pattern`, `peek --diff` → `peek --screen`). SKILL.md stays at 219 of its 220 lines.
+
+### Added
+
+- **Approval holds.** SKILL.md Iron rule 10 and a golden-loop line: `pending-approval` means nothing
+  ran; the agent must not retry, rephrase, split or reroute the command (own shell, a script, `send`)
+  and blocks with the `wait <name> --human --notify` in `next`, then acts on `done` (approved and run),
+  `denied` or `withdrawn`. `E_POLICY` and `E_HUMAN_ONLY` are refusals to report, not obstacles.
+  `references/collaboration.md` gains an "Approval holds" section; `commands.md` the `approval` field,
+  the new statuses and error codes; `troubleshooting.md` the pending-request `E_BUSY` and an
+  `E_POLICY` / `E_HUMAN_ONLY` entry; `hierarchy.md` what a coordinator does when a worker is held.
+- **Driving a full-screen program, typically another agent's UI:** `send` → `wait --stable 1500`
+  (the rendered screen stopped changing; a spinner means still working; mask rows that change while
+  idle with `--ignore-rows`/`--ignore`) → `peek --diff` (changed rows only). A terminal-kind row and a
+  sentence in SKILL.md; the loop in `interactive.md` ("Driving another agent's UI") and
+  `hierarchy.md`; flags in `commands.md`; "`wait --stable` never returns `stable`" and the old-CLI
+  fallback in `troubleshooting.md`.
+- **`notified`:** when `desktop` failed and no off-desk target was `sent`, the agent tells the human in
+  its reply that they may not have been reached. Agents never configure targets.
+- **Human-only commands:** `setup` (only when the user asks to set pairmux up; `--yes` only when they
+  say so), `export`, `notify add`, `approve`/`deny`/`policy` — listed in SKILL.md, the cheat-sheet and
+  `commands.md`.
+
 ### Changed
 
+- **`wait --done` statements match CLI 1.8.0.** A command `run` left `running` that finished
+  unreported is now reported at once; once a `run` or `wait` has reported a completion, `--done` waits
+  for the next command. SKILL.md, `commands.md`, `collaboration.md`, `interactive.md` and
+  `troubleshooting.md` no longer say that pure `--done` at idle always waits for a future command. After
+  `human-done`, pure `--done` can therefore return the whole command span at once, including what the
+  human typed — still a reason to check `ls` first. A completion reported to `--human` is returned
+  once (before 1.8.0, until the next `run`).
+- SKILL.md is tightened to make room (intro, "Before starting", the terminal-kind note, Iron rules 1, 4,
+  5 and 8, and the two worked examples merged into one block); no rule was dropped.
+- `install-map.md`: the embedded bundle is six files (SKILL.md + five references), not five; the Cursor
+  row and install notes describe `pairmux setup`'s user-level Cursor install. The AGENTS.md fallback
+  block gains the approval-hold rule and the human-only commands. The README lists the 1.8 additions.
 - `install-map.md` and the README list the agents `pairmux skill install` supports from CLI v1.6.1:
   Antigravity / `agy` (`~/.gemini/config/skills/`, verified with agy 1.5.12), Qwen Code, Goose,
   Crush, Augment, Continue, Junie, Trae, Qoder, CodeBuddy, iFlow, Lingma, OpenHands, Mistral Vibe,
