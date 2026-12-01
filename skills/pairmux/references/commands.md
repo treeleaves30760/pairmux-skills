@@ -256,8 +256,8 @@ of journal secrecy: echoed secrets can persist. Never put credentials in notes; 
 
 For human handoffs, keep the default 300s or a single valid duration of at least 300s; they are excluded
 from the 30s startup rule. If the shell/tool client interrupts, immediately repeat the same handoff wait.
-On timeout, run the wait in `next` (same conditions, longer deadline, `--notify` added if it was
-missing), not an action that types the secret or reads its span.
+On timeout, repeat the same conditions with the longer deadline in `next` (it adds `--notify` if that
+was missing), not an action that types the secret or reads its span.
 
 Read-only: records nothing, takes no writer lock; concurrent observers can wait on the same terminal.
 ```json
