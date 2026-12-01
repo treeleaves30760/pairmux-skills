@@ -21,7 +21,7 @@ Legend: **✓ verified** = confirmed on this machine or in the agent's own curre
 | **Codex CLI** | `~/.agents/skills/pairmux/` | `.agents/skills/pairmux/` | ✓ verified (Codex 0.144.6 local discovery probe + docs) | [developers.openai.com/codex/skills](https://developers.openai.com/codex/skills) |
 | **Gemini CLI** | `~/.gemini/skills/pairmux/` (alias `~/.agents/skills/pairmux/`) | `.gemini/skills/pairmux/` (alias `.agents/skills/`) | ✓ verified (docs) | [github.com/google-gemini/gemini-cli · docs/cli/skills.md](https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md) |
 | **OpenCode** | `~/.config/opencode/skills/pairmux/` (also reads `~/.claude/skills/`, `~/.agents/skills/`) | `.opencode/skills/pairmux/` | ✓ verified (docs) | [opencode.ai/docs/skills](https://opencode.ai/docs/skills/) |
-| **Cursor** | `~/.cursor/skills/pairmux/` (~ best-known; some builds are project-only) | `.cursor/skills/pairmux/` | ✓ verified project path (docs) | [cursor.com/docs/skills](https://cursor.com/docs/skills) |
+| **Cursor** | `~/.cursor/skills/pairmux/` (~ best-known from Cursor's docs, not checked against a running Cursor; Cursor also loads `~/.claude/skills/`) | `.cursor/skills/pairmux/` | ✓ verified project path (docs) | [cursor.com/docs/skills](https://cursor.com/docs/skills) |
 | **GitHub Copilot CLI** | `~/.copilot/skills/pairmux/` (also reads `~/.agents/skills/`) | `.github/skills/pairmux/` | ✓ verified (docs) | [docs.github.com · Adding agent skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 | **Windsurf Cascade** | `~/.codeium/windsurf/skills/pairmux/` (also reads `~/.agents/skills/`) | `.windsurf/skills/pairmux/` | ✓ verified (docs) | [docs.windsurf.com · Cascade Skills](https://docs.windsurf.com/windsurf/cascade/skills) |
 | **Kiro** | `~/.kiro/skills/pairmux/` | `.kiro/skills/pairmux/` | ✓ verified (docs) | [kiro.dev · Agent Skills](https://kiro.dev/docs/skills/) |
@@ -73,7 +73,7 @@ The examples using `-t`, the `cline`/`roo-code`/`kilo-code`/`droid` targets, and
 reports require pairmux **v1.1.0+**. The terminal guidance supports v1.0.x too; use manual copy
 below when installing this skill with an older compatible CLI.
 
-The pairmux executable embeds the **five canonical files at build time** (SKILL.md + four references).
+The pairmux executable embeds the **six canonical files at build time** (SKILL.md + five references).
 `skill install` works **offline**: no network source is consulted and it does not fetch a remote
 latest skill. It installs the bytes bundled in the executable you actually invoked. The report
 identifies them as `source: embedded in pairmux VERSION; bundle sha256:DIGEST` (bundle SHA-256).
@@ -102,12 +102,15 @@ and `all`. pairmux **v1.6.1+** adds `antigravity` (aliases `agy`, `antigravity-c
 `command-code`, `grok`, `hermes`, `cortex`, and the `~/.agents/skills` readers `kimi`, `warp`, `zed`,
 `pi` (which share the `agents` destination). `cursor` installs relative to the **current working directory**
 at `.cursor/skills/pairmux/`; the other named targets install to user/global paths in the table.
+`pairmux setup` (CLI **v1.8.0+**, run by the user) installs every detected agent's skill in one step; for
+Cursor it works at user level: it reports the skill as covered when it is already in
+`~/.claude/skills/pairmux/` (which Cursor also reads) and otherwise installs to `~/.cursor/skills/pairmux/`.
 `all` installs only where the agent's configuration directory already exists, reporting missing roots
 as skipped (and shared destinations only once). A named target can create its destination.
 
 Every install **replaces** the managed same-name files, including locally edited copies, and
 **preserves** extra files; there is no timestamp/version gate. Back up local edits before refreshing.
-The five-file embedded bundle is synced from this repo's `skills/pairmux/` before the executable is
+The six-file embedded bundle is synced from this repo's `skills/pairmux/` before the executable is
 built. The bundle SHA-256 identifies its content independently of CLI version; it is computed over
 sorted relative paths plus NUL and each file's raw SHA-256 bytes. It is a provenance identifier, not
 a network lookup or remote-freshness guarantee.
@@ -179,6 +182,9 @@ non-interactive builds/tests often fit your harness's background execution just 
   explicit note; `run`/`wait --done` are shell-only, even if the program reports sentinel mode.
 - Read already-printed readiness/truncated output via `peek`/`log --grep`; don't re-run or wait for
   a past pattern. Raw-mode inferred awaiting-input is not proof a turn completed or input is safe.
+- `pending-approval` (CLI v1.8.0+) means nothing ran: a human's policy holds the command. Never retry,
+  rephrase or run it another way; block with the `wait X --human --notify` in `next`, then act on
+  `done`/`denied`/`withdrawn`. `setup`, `export`, `notify add`, `approve`/`deny`/`policy` are human-only.
 - Never type or guess a secret: `pairmux wait X --human --notify`; keep the 300s default or ≥300s,
   explicitly excluded from the 30s startup rule. Repeat after client interruption/timeout.
   Resumed is not completed; a note is not completion. Never put credentials in notes or automatically

@@ -14,8 +14,8 @@ pairmux-skills/
     SKILL.md              # concise workflow, terminal-kind choice, golden loop and safety rules
     references/
       commands.md         # every command, every flag, the full pairmux.v1 envelope schema
-      interactive.md      # REPLs, pagers, [y/N], the never-guess-secrets rule
-      collaboration.md    # attach / watch / note and the human handoff loop
+      interactive.md      # REPLs, pagers, [y/N], never-guess-secrets, another agent's UI (stable/diff)
+      collaboration.md    # attach / watch / note, the human handoff loop, approval holds, notified
       troubleshooting.md  # E_BUSY, dead terminals, wait gotchas, sentinel mode
       hierarchy.md        # sub-agents as a tree: paths, ls --tree, report, E_SCOPE; opt-in tree recipe
   install-map.md          # per-agent skills paths (verified) + AGENTS.md fallback template
@@ -41,6 +41,12 @@ pairmux-skills/
   justify reading secret spans. Long subscriptions (e.g. 600s) suit verified startup or intentional
   passive listening. Prefer the journal over re-running; read and obey human `notes` within authorization.
 - **When *not* to use pairmux:** one-shot short commands belong in your normal shell tool.
+- **CLI v1.8.0 additions** (with a fallback for older CLIs): a command the human's approval policy
+  holds (`pending-approval`) is never retried or routed around — the agent blocks on
+  `wait --human --notify` and acts on `done`/`denied`/`withdrawn`; another agent's UI is driven with
+  `send` → `wait --stable` → `peek --diff`; `wait --notify`'s `notified` tells the agent when the human
+  may not have been reached; `wait --done` reports a finished, unreported command at once; and
+  `setup`, `export`, `notify add`, `approve`/`deny`/`policy` are the human's commands.
 
 ## Install the skill
 
@@ -67,7 +73,8 @@ files (including local edits) and preserves extra files; back up edits first.
 
 For latest bundled content, obtain a **fresh executable** through your supported installation/update
 path, then rerun `skill install` and restart/reload the agent. `--target all` skips missing agent roots;
-`cursor` is relative to your current working directory. Codex installs to `.agents/skills/`, not the
+`cursor` is relative to your current working directory (CLI v1.8.0+ `pairmux setup` instead installs
+Cursor's skill at user level, `~/.cursor/skills/`, or counts `~/.claude/skills/` as covering it). Codex installs to `.agents/skills/`, not the
 legacy `.codex/skills/` tree. See [`install-map.md`](install-map.md) for refresh and source-build limits.
 
 ### With `npx skills` (Vercel Labs' cross-agent installer)
