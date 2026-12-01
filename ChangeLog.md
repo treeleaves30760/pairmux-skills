@@ -7,9 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-The skill now covers pairmux CLI 1.8.0. The references mark each new feature v1.8.0+, and SKILL.md says once
-how to fall back on an older CLI (an unknown flag returns `E_BAD_ARGS`: `--stable` → `--idle` or a
-future `--pattern`, `peek --diff` → `peek --screen`). SKILL.md stays at 219 of its 220 lines.
+## [0.8.0] - 2026-12-01
+
+Accompanies pairmux CLI v1.8.0. The new guidance needs CLI >=1.8.0: `wait --stable` (with
+`--ignore-rows`/`--ignore`), `peek --diff`, approval holds (`pending-approval`,
+`denied`/`withdrawn`, `E_POLICY`, `E_HUMAN_ONLY`), off-desk `--notify` and its `notified` field, the
+human-only commands (`setup`, `export`, `notify add`, `approve`/`deny`/`policy`), the `--notify`
+that a timed-out hand-off's retry adds, and the new `wait --done` reporting. The references mark
+these v1.8.0+ (the retry's `--notify` is described as part of the `next` hint, which an older CLI
+simply does not add). On an older CLI the new flags fail with `E_BAD_ARGS`, and SKILL.md says once
+how to fall back: `--stable` → `--idle` or a future `--pattern`, `peek --diff` → `peek --screen`;
+the references keep the pre-1.8 `wait --done` behaviour next to the new one, and the approval and
+`notified` guidance covers replies an older CLI never sends. All other guidance keeps its earlier
+floors: the Windows statements need CLI >=1.5.0, `events` >=1.4.0, the hierarchy guidance >=1.2.0
+(`events --tree --wait` >=1.3.0), `skill install -t` and the README's extra targets >=1.1.0 (those
+listed for v1.6.1, >=1.6.1), and the rest CLI >=1.0.0. SKILL.md stays at 219 of its 220 lines.
 
 ### Added
 
@@ -37,7 +49,6 @@ future `--pattern`, `peek --diff` → `peek --screen`). SKILL.md stays at 219 of
 - **A timed-out hand-off's retry summons the human.** The references now say that the `next` of a timed-out
   `wait --human` adds `--notify` when the first wait lacked it (pairmux 1.8.0), and SKILL.md notes that
   `<cmd> --help` is plain text like `help`.
-
 - **`wait --done` statements match CLI 1.8.0.** A command `run` left `running` that finished
   unreported is now reported at once; once a `run` or `wait` has reported a completion, `--done` waits
   for the next command. SKILL.md, `commands.md`, `collaboration.md`, `interactive.md` and
@@ -54,7 +65,7 @@ future `--pattern`, `peek --diff` → `peek --screen`). SKILL.md stays at 219 of
   Antigravity / `agy` (`~/.gemini/config/skills/`, verified with agy 1.5.12), Qwen Code, Goose,
   Crush, Augment, Continue, Junie, Trae, Qoder, CodeBuddy, iFlow, Lingma, OpenHands, Mistral Vibe,
   Devin, Rovo Dev, Tabnine, ForgeCode, Zencoder, Command Code, Grok, Hermes, Snowflake Cortex, and
-  the `~/.agents/skills` readers Kimi, Warp, Zed and Pi. The skill itself is unchanged.
+  the `~/.agents/skills` readers Kimi, Warp, Zed and Pi (documentation only; no skill file changed).
 
 ## [0.7.0] - 2026-11-27
 
@@ -326,7 +337,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.4.0...v0.5.0
