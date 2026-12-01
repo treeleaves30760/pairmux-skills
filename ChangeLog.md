@@ -34,6 +34,10 @@ future `--pattern`, `peek --diff` → `peek --screen`). SKILL.md stays at 219 of
 
 ### Changed
 
+- **A timed-out hand-off's retry summons the human.** The references now say that the `next` of a timed-out
+  `wait --human` adds `--notify` when the first wait lacked it (pairmux 1.8.0), and SKILL.md notes that
+  `<cmd> --help` is plain text like `help`.
+
 - **`wait --done` statements match CLI 1.8.0.** A command `run` left `running` that finished
   unreported is now reported at once; once a `run` or `wait` has reported a completion, `--done` waits
   for the next command. SKILL.md, `commands.md`, `collaboration.md`, `interactive.md` and
