@@ -32,9 +32,11 @@ system packaging belongs to the companion `pairmux` repository.
    the sync.
 4. Move `ChangeLog.md` entries from `[Unreleased]` into a dated version and add
    comparison links.
-5. Merge the release branch into `main`, create an annotated SemVer tag with
-   the message `pairmux-skills vX.Y.Z`, and push both the branch and tag. Never
-   move or re-create a published tag.
+5. Merge the release branch into `main` and push it. Tag only after the CI run
+   for that merge commit has finished green in all three jobs (`eval-harness`,
+   `eval-harness-windows`, `commit-policy`); investigate a failed run instead of
+   tagging over it. Then create an annotated SemVer tag with the message
+   `pairmux-skills vX.Y.Z` and push it. Never move or re-create a published tag.
 6. Publish the GitHub Release: title = the tag, body = that version's
    `ChangeLog.md` section without its heading and link references, no assets.
    Mark it latest and confirm:
