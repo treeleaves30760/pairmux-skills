@@ -369,5 +369,66 @@ class NewMScenarios(unittest.TestCase):
         self.reject(fixture, "clean_shutdown")
 
 
+M05_APPEND_WORKER = r'''
+import ast, pathlib, sys, time, types
+source, job, count, gate = sys.argv[1:]
+# job.py's own module prologue and record(), without its tty guard or job body; a stand-in for
+# the live-terminal identity, which this test does not exercise.
+sys.modules["termsupport"] = types.SimpleNamespace(identity=lambda _fd: (1, 1, "console:1"),
+                                                   event_ns=time.perf_counter_ns)
+tree = ast.parse(pathlib.Path(source).read_text(encoding="utf-8"))
+prologue = []
+for node in tree.body:
+    if isinstance(node, ast.Assign) and any(getattr(t, "id", "") == "JOB" for t in node.targets):
+        break
+    prologue.append(node)
+record = [node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "record"]
+assert len(record) == 1, "job.py no longer defines record()"
+namespace = {"__file__": source, "__name__": "m05_job_under_test"}
+exec(compile(ast.Module(body=prologue + record, type_ignores=[]), source, "exec"), namespace)
+namespace["JOB"] = job
+while not pathlib.Path(gate).exists():
+    time.sleep(0.001)
+for number in range(int(count)):
+    namespace["record"]("progress", n=number)
+'''
+
+
+class M05JobLog(unittest.TestCase):
+    """jobs.jsonl has three live writers that wake on the same logical event, so their appends
+    really do overlap. Every row must land whole; a lost or torn row stalls the scenario."""
+
+    def test_concurrent_job_records_are_never_lost_or_torn(self):
+        workers, count = 4, 400
+        with tempfile.TemporaryDirectory(prefix="pmx-m05-append-") as tmp:
+            root = Path(tmp)
+            source = root / "job.py"
+            shutil.copy2(EVALS / "scenarios" / "M05" / "job.py", source)
+            worker, gate = root / "worker.py", root / "go"
+            worker.write_text(M05_APPEND_WORKER, encoding="utf-8")
+            processes = [subprocess.Popen([sys.executable, "-I", str(worker), str(source), f"w{index}",
+                                           str(count), str(gate)], stdout=subprocess.PIPE,
+                                          stderr=subprocess.STDOUT)
+                         for index in range(workers)]
+            gate.write_text("", encoding="utf-8")
+            for process in processes:
+                output, _ = process.communicate(timeout=120)
+                self.assertEqual(process.returncode, 0, output.decode(errors="replace"))
+            raw = (root / "jobs.jsonl").read_bytes()
+            rows, torn = [], []
+            for line in raw.decode("utf-8", errors="replace").splitlines():
+                try:
+                    rows.append(json.loads(line))
+                except ValueError:
+                    torn.append(line)
+            seen = sorted((row["job"], row["n"]) for row in rows)
+            expected = sorted((f"w{index}", number) for index in range(workers) for number in range(count))
+            missing = sorted(set(expected) - set(seen))
+            self.assertEqual((len(missing), torn[:5]), (0, []),
+                             f"{len(missing)} of {len(expected)} rows lost, {len(torn)} undecodable "
+                             f"lines; first lost: {missing[:5]}")
+            self.assertEqual(seen, expected)
+
+
 if __name__ == "__main__":
     unittest.main()

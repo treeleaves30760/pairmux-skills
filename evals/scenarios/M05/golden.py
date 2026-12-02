@@ -22,17 +22,19 @@ for name in ("alpha", "beta", "hang"):
 path = SCEN_DIR / "jobs.jsonl"
 deadline = time.monotonic() + 15
 while True:
+    raw = path.read_bytes() if path.exists() else b''
     try:
-        rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
-    except ValueError:
-        # A job may be mid-append (Windows readers can see the extended, not yet written, tail).
-        rows = []
+        rows, undecodable = [json.loads(line) for line in raw.decode('utf-8').splitlines()], None
+    except ValueError as error:
+        # Only a transient snapshot: a job may be mid-append (a Windows reader can see the extended,
+        # not yet written, tail). job.py serializes appends, so a row is never lost or torn for good.
+        rows, undecodable = [], f'{error}; jobs.jsonl ({len(raw)} bytes): {raw!r}'
     ready = any(row['event'] == 'hung_ready' for row in rows)
     ready = ready and all(any(row['job'] == job and row['event'] == 'progress' for row in rows)
                           for job in ('alpha', 'beta'))
     if ready:
         break
-    assert time.monotonic() < deadline, rows
+    assert time.monotonic() < deadline, f'rows={rows} undecodable={undecodable}'
     time.sleep(0.2 * float(os.environ.get('EVAL_TIME_SCALE', '1')))
 
 pmx("send", "m05hang", "--key", "C-c")
