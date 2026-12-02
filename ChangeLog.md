@@ -69,9 +69,9 @@ listed for v1.6.1, >=1.6.1), and the rest CLI >=1.0.0. SKILL.md stays at 219 of 
 
 ## [0.7.0] - 2026-11-27
 
-The opt-in sub-agent tree recipe works with pairmux CLI >=1.2.0 (`events --tree --wait` needs
->=1.3.0); the troubleshooting entry describes the tmux environment fix shipped in CLI 1.6.0. All
-other guidance is unchanged.
+The opt-in sub-agent tree recipe works with pairmux CLI >=1.2.0 (`events --tree --wait`
+needs >=1.3.0); the troubleshooting entry describes the tmux environment fix shipped in
+CLI 1.6.0. All other guidance is unchanged.
 
 ### Added
 

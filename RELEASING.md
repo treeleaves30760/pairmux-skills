@@ -32,16 +32,33 @@ system packaging belongs to the companion `pairmux` repository.
    the sync.
 4. Move `ChangeLog.md` entries from `[Unreleased]` into a dated version and add
    comparison links.
-5. Merge the release branch into `main`, create an annotated SemVer tag, and
-   push both the branch and tag.
-6. Verify the public installation path in a clean directory:
+5. Merge the release branch into `main` and push it. Tag only after the CI run
+   for that merge commit has finished green in all three jobs (`eval-harness`,
+   `eval-harness-windows`, `commit-policy`); investigate a failed run instead of
+   tagging over it. Then create an annotated SemVer tag with the message
+   `pairmux-skills vX.Y.Z` and push it. Never move or re-create a published tag.
+6. Publish the GitHub Release: title = the tag, body = that version's
+   `ChangeLog.md` section without its heading and link references, no assets.
+   Mark it latest and confirm:
+
+   ```sh
+   v=X.Y.Z
+   awk -v h="## [$v]" 'index($0, h) == 1 { on = 1; next }
+     on && (/^## \[/ || /^\[[^]]+\]: /) { exit } on' ChangeLog.md |
+     gh release create "v$v" --verify-tag --title "v$v" --notes-file - --latest
+   gh api repos/treeleaves30760/pairmux-skills/releases/latest --jq .tag_name
+   ```
+
+   GitHub renders a body line that starts with `>` as a quote; re-wrap such a
+   line in `ChangeLog.md` before tagging.
+7. Verify the public installation path in a clean directory:
 
    ```sh
    DISABLE_TELEMETRY=1 npx --yes skills add \
      treeleaves30760/pairmux-skills --list
    ```
 
-7. Record model/version evidence in `evals/RESULTS.md` only when the run has
+8. Record model/version evidence in `evals/RESULTS.md` only when the run has
    stable Git provenance and retained artifacts.
 
 Use the same version as the corresponding pairmux CLI release when the skill
