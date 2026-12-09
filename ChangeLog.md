@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-09
+
+The new guidance needs pairmux CLI >=1.11.0 for `new --size` on tmux (>=1.9.0 on the built-in
+backend), `send --key WheelUp`/`WheelDown` and the folded blank rows of `peek --screen`. SKILL.md
+says once how to fall back on an older CLI (drop `--size`; `WheelUp` → `PPage`). SKILL.md stays at
+219 of its 220 lines.
+
+### Added
+
+- **Tall terminals for other coding agents.** Agent UIs (Claude Code, Codex, Gemini CLI, OpenCode,
+  agy) run on the alternate screen with no scrollback, so what scrolls off is gone from
+  `peek --screen`. The guidance now starts them with `--size 160x200`, so the recent exchange fits
+  and `peek --screen` shows a whole turn, its empty middle folded into one `… N blank rows …` line.
+  SKILL.md's full-screen row, sub-agent paragraph and cheat-sheet; `references/hierarchy.md`'s
+  coordinator and opt-in sub-agent recipes; `references/interactive.md`'s "Driving another agent's
+  UI"; `--size` in `references/commands.md`.
+- **Scrolling a full-screen program back.** `send <name> --key WheelUp` (repeat; `--key PPage` for a
+  program without mouse reporting, which the CLI refuses with `E_BAD_ARGS`), then `peek --screen`
+  again; `WheelDown`/`NPage` or typing returns. In the key lists of `references/interactive.md` and
+  `references/commands.md`, the "Full-screen TUIs" section, and `hierarchy.md`; `peek --screen`'s
+  alternate-screen `next` hint is described in `commands.md`.
+
 ## [0.8.0] - 2026-12-01
 
 Accompanies pairmux CLI v1.8.0. The new guidance needs CLI >=1.8.0: `wait --stable` (with
@@ -337,7 +359,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.5.0...v0.6.0
