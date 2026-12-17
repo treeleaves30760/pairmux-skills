@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-18
+
+Accompanies pairmux CLI v1.14.0. The `--until` guidance needs CLI >=1.14.0;
+`references/troubleshooting.md` says how to fall back on an older CLI (wait again while the message
+lacks the line you asked for). All earlier guidance keeps its floors. SKILL.md is at its 220-line
+limit.
+
+### Added
+
+- **`--until`, for the agent's real final message in one call.** Some agent CLIs end a turn while
+  a command they started is still running and go on by themselves when it finishes, so `ask`
+  returned a sentence such as "the tests are now running". From CLI v1.14.0, ask for a fixed last
+  line in the brief and pass its pattern: `pairmux ask worker --file brief.md --until '(?m)^STATUS:'`.
+  SKILL.md says so in its paragraph on talking to an agent and in its cheat-sheet rows for `wait`
+  and `ask`, without growing past its 220 lines. `references/collaboration.md` has the section
+  ("Waiting past interim turns with `--until`"): what `until: "matched"` and `until: "unmatched"`
+  mean, that `unmatched` needs both a still screen and no process the agent started still running,
+  and what a timeout reports. `references/commands.md` lists the flag under `wait` and `ask`, the
+  `until` field of the envelope, and the `until` property of the MCP tools `pairmux_wait` and
+  `pairmux_ask`. `references/troubleshooting.md` says what to do when an older CLI answers
+  `unknown flag --until`.
+
 ## [0.11.1] - 2026-12-18
 
 Accompanies pairmux CLI v1.13.1. All earlier guidance keeps its floors.
@@ -446,7 +468,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.1...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.9.0...v0.10.0
