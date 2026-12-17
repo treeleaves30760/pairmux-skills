@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-18
+
+Accompanies pairmux CLI v1.13.0, which lets one call brief several agents and gather their answers,
+and which tightens what the approval policy holds. The gathering guidance needs CLI >=1.13.0;
+`references/troubleshooting.md` says how to fall back on an older CLI (one `tell` per worker, then
+`wait a,b --turn`, dropping each name as it answers). All other guidance keeps its earlier floors.
+SKILL.md is at its 220-line limit.
+
+### Added
+
+- **Briefing and gathering several agents.** `tell a,b --file brief.md` reports each delivery,
+  `ask a,b "<task>"` sends one question to all and waits for every answer, and
+  `wait a,b --turn --all` collects turns (`--done --all` for shells). SKILL.md's waiting rule, the
+  paragraph on driving other agents, the envelope paragraph and two cheat-sheet rows now say so;
+  `references/commands.md`, `references/hierarchy.md` and `references/interactive.md` carry the
+  detail.
+- **Reading a gather.** `gathered` means every target settled. Each `results` row has its own
+  `status` and `error`; `next` resumes only the `waiting` rows and nothing is sent again. A
+  permission prompt, a failed turn, a held approval or a dead pane ends the gather early with the
+  answers already in.
+- **"Some workers are missing from a gather"** in `references/troubleshooting.md`: what to do with
+  each kind of row, and with a wait that itself fails.
+
+### Changed
+
+- **Approval holds.** `references/collaboration.md` and `references/commands.md` now describe what
+  CLI v1.13.0 checks (`run`, `send --text`, printable lines in `send --hex`, `tell`, `ask`, and the
+  program a `new` launches) and what a pending request refuses (`--enter`, and key lists with
+  `Enter`, `KPEnter`, `C-m` or `C-j`; other keys such as `C-c` still work). They say plainly that
+  the policy is a guardrail for a cooperating agent and not a sandbox.
+- **After an approval.** `human-done` with a partial-delivery warning means input may already have
+  arrived: look at the screen first and do not retry.
+- **Journal warnings.** `next` can carry a warning that pairmux could not record something. The
+  guidance tells the agent to check each row's `next`, and to look at the screen before repeating
+  anything.
+
 ## [0.10.0] - 2026-12-17
 
 Accompanies the pairmux CLI change that adds `ask`, `tell`, `wait --turn` and the on-screen attach
@@ -397,7 +433,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.7.0...v0.8.0
