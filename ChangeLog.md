@@ -27,6 +27,12 @@ its 220-line limit.
   prompt, and `--steer`; a turn ending is not the task being done (DONE / BLOCKED / QUESTION, check
   the evidence). `references/troubleshooting.md` covers `E_BUSY` from `tell`, `hooks: none`, and
   the older-CLI fallback.
+- **What each CLI reports.** Claude Code 2.1.76+ (hooks from a `--plugin-dir` in the terminal's state
+  directory; the caller's `--settings` is left alone) and Codex 0.177.3+ on Unix (its own hooks,
+  given on the command line and marked as reviewed for that run only) report turn starts, permission
+  prompts and turn ends; an older Codex reports turn ends only. `references/commands.md` and
+  `references/troubleshooting.md` say what `--bare --agent-hooks` promises a host and what to do if
+  Codex opens on "Hooks need review" (`PAIRMUX_CODEX_HOOKS=notify`).
 - **`report` stays the fallback** for a child whose CLI reports no turns (Gemini CLI, OpenCode, or
   `hooks: none`): `pairmux report` in its task, collected with `wait --note`.
 - **Attach keys.** `references/collaboration.md`: an attached human sees `Ctrl-b ?` for the keys and
