@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-18
+
+Accompanies pairmux CLI v1.13.1. All earlier guidance keeps its floors.
+
+### Added
+
+- **"`stable` from a terminal with active hooks"** in `references/troubleshooting.md`. From CLI
+  v1.13.1, `wait --turn` and `ask` answer `stable` when an agent's CLI never reports the end of a
+  turn and the text on its screen has not changed for 30 seconds, instead of waiting out their
+  timeout. The section says what that reply is (the screen, not the agent's message), what to do
+  when the agent has stopped and when it is still working, and how `PAIRMUX_TURN_QUIET`
+  lengthens the window.
+
 ## [0.11.0] - 2026-12-18
 
 Accompanies pairmux CLI v1.13.0, which lets one call brief several agents and gather their answers,
@@ -433,7 +446,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.1...HEAD
+[0.11.1]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.10.0...v0.11.0
 [0.10.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.8.0...v0.9.0
