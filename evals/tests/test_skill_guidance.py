@@ -109,7 +109,9 @@ class SkillGuidanceTests(unittest.TestCase):
         for name, text in (("main", self.main), ("interactive", self.refs["interactive"])):
             for block in re.findall(r"```bash\n(.*?)```", text, re.DOTALL):
                 for line in block.splitlines():
-                    if not re.match(r"pairmux (?:run|wait) ", line) or "--human" in line:
+                    # A wait on a human or on another agent's turn runs at their
+                    # pace: minutes, not a startup probe's seconds.
+                    if not re.match(r"pairmux (?:run|wait) ", line) or "--human" in line or "--turn" in line:
                         continue
                     with self.subTest(document=name, command=line):
                         timeout = re.search(r"--timeout (\d+)s\b", line)

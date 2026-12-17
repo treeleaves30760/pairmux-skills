@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-17
+
+Accompanies the pairmux CLI change that adds `ask`, `tell`, `wait --turn` and the on-screen attach
+keys (CLI v1.12.0). The new guidance needs CLI >=1.12.0; the references mark it v1.12.0+, and
+`references/troubleshooting.md` says how to fall back on an older CLI (type the message, press Enter
+as a second call, wait on `--stable`). All other guidance keeps its earlier floors. SKILL.md is at
+its 220-line limit.
+
+### Added
+
+- **Talking to another coding agent with `ask`.** `send --text … --enter` reaches an agent's UI as
+  one burst, which Codex never submits and Claude Code swallows for long text. The guidance now uses
+  `ask <name> "<task>"` (paste, submit, wait, return the agent's own final message), or `tell` to
+  several workers followed by `wait a,b --turn`. SKILL.md gets a "Coding agent" row, a paragraph in
+  "Driving other agents" and a cheat-sheet row; `references/hierarchy.md`'s coordinator and opt-in
+  recipes, `references/interactive.md`'s "Driving another agent's UI" and `references/commands.md`
+  are rewritten around it.
+- **Reading the reply.** `agent.hooks` (`active`/`none`) on `new` and `ls`; `turn-end`, `blocked`,
+  `pasted`, `sent` and `delivered`; `E_BUSY` from `tell` into a turn in progress or a permission
+  prompt, and `--steer`; a turn ending is not the task being done (DONE / BLOCKED / QUESTION, check
+  the evidence). `references/troubleshooting.md` covers `E_BUSY` from `tell`, `hooks: none`, and
+  the older-CLI fallback.
+- **What each CLI reports.** Claude Code 2.1.76+ (hooks from a `--plugin-dir` in the terminal's state
+  directory; the caller's `--settings` is left alone) and Codex 0.177.3+ on Unix (its own hooks,
+  given on the command line and marked as reviewed for that run only) report turn starts, permission
+  prompts and turn ends; an older Codex reports turn ends only. `references/commands.md` and
+  `references/troubleshooting.md` say what `--bare --agent-hooks` promises a host and what to do if
+  Codex opens on "Hooks need review" (`PAIRMUX_CODEX_HOOKS=notify`).
+- **`report` stays the fallback** for a child whose CLI reports no turns (Gemini CLI, OpenCode, or
+  `hooks: none`): `pairmux report` in its task, collected with `wait --note`.
+- **Attach keys.** `references/collaboration.md`: an attached human sees `Ctrl-b ?` for the keys and
+  can leave a note without detaching, so a hand-off message only needs to name `pairmux attach`.
+
+### Changed
+
+- `evals/tests/test_skill_guidance.py`: the short-deadline check for startup examples now skips
+  `wait … --turn` as it skips `--human`: both wait at someone else's pace.
+
 ## [0.9.0] - 2026-12-09
 
 The new guidance needs pairmux CLI >=1.11.0 for `new --size` on tmux (>=1.9.0 on the built-in
@@ -359,7 +397,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.6.0...v0.7.0
