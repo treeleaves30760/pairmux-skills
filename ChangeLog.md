@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-19
+
+Accompanies pairmux CLI v1.15.0. The new `doctor` guidance needs CLI >=1.15.0;
+`references/troubleshooting.md` says what an older CLI answers instead. All earlier guidance keeps
+its floors. SKILL.md is unchanged, at its 220-line limit.
+
 ### Added
 
 - **What `pairmux doctor` says about each agent CLI, and how to read it from a script.** From CLI
@@ -479,7 +485,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.1...v0.12.0
 [0.11.1]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.0...v0.11.1
 [0.11.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.10.0...v0.11.0
