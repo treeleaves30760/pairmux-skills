@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **What `pairmux doctor` says about each agent CLI, and how to read it from a script.** From CLI
+  v1.15.0 the report has a row for each agent CLI on `PATH` (`agent claude`, `agent codex`,
+  `agent agy`) saying whether it reports its turns to pairmux, only completed turns, or none, with
+  the reason; the last is when `ask` comes back `stable` with a screen instead of a final message.
+  It also has an `approval policy` row, and a policy that does not load is an issue there. With
+  `--json`, every row is an object in `checks` (`name`, `ok`, `detail`, optional `fix`).
+  `references/troubleshooting.md` says so in six lines after the `doctor` sentence, including what
+  to do on an older CLI, where `checks` is absent (read `output`). SKILL.md is unchanged.
+
 ## [0.12.0] - 2026-12-18
 
 Accompanies pairmux CLI v1.14.0. The `--until` guidance needs CLI >=1.14.0;
