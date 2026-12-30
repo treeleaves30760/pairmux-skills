@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-30
+
+Accompanies pairmux CLI v1.18.0. The command ids need CLI >=1.18.0. An older CLI refuses
+`wait --done --cmd` with `E_BAD_ARGS` (unknown flag), its `run` replies carry no `cmd_id` and its
+`E_BUSY` names no id; `references/troubleshooting.md` says to `peek` and then `wait --done` there.
+All earlier guidance keeps its floors.
+
+### Added
+
+- **After a timeout: whose output is it?** `SKILL.md` (iron rule 2) tells the agent to keep the
+  `cmd_id` of a `run` reply. The terminal stays busy until that command's own completion mark, the
+  `E_BUSY` refusal names the id, and `wait <name> --done --cmd <id>` returns that command's exit
+  code and output, even after other commands ran. The agent is told never to judge ownership by
+  output text or by `--pattern`, `--idle` or `--stable`.
+- `references/commands.md`: `cmd_id` in the `run` and `wait --done` replies, `wait --done --cmd`,
+  `exit_code` in `log --cmd`, and that ids belong to one terminal and start again at 1 when it is
+  killed and created again under the same name.
+- `references/troubleshooting.md`: the new `E_BUSY` reply and the refusals of `wait --done --cmd`
+  (an unknown id, a command whose end was never recorded).
+
+### Changed
+
+- `SKILL.md` stays at its 220-line limit: rules 2, 8 and 9 were re-wrapped to make room.
+
 ## [0.14.0] - 2026-12-25
 
 Accompanies pairmux CLI v1.16.0. The new keys need CLI >=1.16.0; an older CLI refuses them with
@@ -498,7 +522,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.11.1...v0.12.0
