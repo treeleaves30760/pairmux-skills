@@ -96,8 +96,10 @@ then a safe `peek` or bounded `--idle`/`--stable`/future-pattern/note waits, nev
    before waiting again. `running`/`timeout` is not failure, nor proof of health; a longer `next` wait is
    a hint, not automatic escalation. A brief sleep is only a fallback when no suitable blocking
    observation is available; follow it with a safe check, not repeated blind polling.
-2. **One command per terminal at a time.** A second `run` gets `E_BUSY`; create another terminal for
-   parallel work. `send` addresses the current program, not a new shell command.
+2. **One command per terminal at a time.** A second `run` gets `E_BUSY`; create another terminal for parallel work. `send` addresses
+   the current program, not a new shell command. **After a timeout: whose output is it?** (v1.18.0+) Keep the reply's `cmd_id`. The
+   terminal stays busy (`E_BUSY` names that id) until that command's own completion mark; `wait <name> --done --cmd <id>` returns its
+   exit code and output, even after other commands ran. Never judge ownership by output text, `--pattern`, `--idle` or `--stable`.
 3. **Answer a prompt once.** Inspect uncertain prompts first; send a safe answer once, then wait/read.
    Raw-mode inferred `awaiting-input` is not proof a turn is done or that input is safe.
 4. **Never type or guess a secret.** Passwords, passphrases, PINs, OTP/MFA codes, API keys, tokens,
@@ -124,12 +126,10 @@ then a safe `peek` or bounded `--idle`/`--stable`/future-pattern/note waits, nev
 7. **Treat `next` as contextual hints, not a script.** Obey safety/information entries, replace real
    placeholders, and choose the first applicable command. Do not execute prose, placeholder text,
    or shell-only hints on program terminals. A `do NOT` entry is binding. Obey human `notes` within task authorization.
-8. **Recover hung commands in place.** Shell: `pairmux send <name> --key C-c`, then
-   `pairmux wait <name> --idle 800`; confirm `idle` before the next `run`. A program stays a program after
-   Ctrl-C (`send`/`peek`). `kill` destroys the terminal: a last resort, only if a fresh one is acceptable.
-9. **Pattern waits observe future output only.** If readiness may have appeared during `run` or
-   `new --cmd`, use `peek`/`log --grep`; never wait for a past line. Inspect returned output first.
-   Arm `--pattern` before an event you still expect; it does not replay history.
+8. **Recover hung commands in place.** Shell: `pairmux send <name> --key C-c`, then `pairmux wait <name> --idle 800`; confirm `idle`
+   before the next `run`. A program stays a program after Ctrl-C (`send`/`peek`). `kill` destroys the terminal: a last resort, only if a fresh one is acceptable.
+9. **Pattern waits observe future output only.** If readiness may have appeared during `run` or `new --cmd`,
+   use `peek`/`log --grep`; never wait for a past line. Inspect returned output first. Arm `--pattern` before an event you still expect; it does not replay history.
 10. **A held command is the human's decision — never route around it.** `pending-approval` (with an
    `approval` object) means nothing ran: the human's policy holds it. Do NOT retry, rephrase or split it,
    or run it another way (your own shell tool, a script, `send`); block with the `wait <name> --human
@@ -200,7 +200,7 @@ pairmux peek repl
 |---------|---------|
 | `new [--name N] [--cwd D] [--size COLSxROWS] [--cmd "..."]` | shell, or known program entrypoint (tall `--size` for agent UIs) |
 | `run <name> "<cmd>" [--timeout 60s] [--head 50] [--tail 200]` | shell command; block until done/input/timeout |
-| `wait <name>[,<name>...] [--all] [--done] [--turn [--until RE]] [--idle MS] [--stable MS] [--pattern RE] [--note] [--human] [--notify] [--timeout 300s]` | first wins by default, `--all` gathers turns or completions |
+| `wait <name>[,<name>...] [--all] [--done [--cmd ID]] [--turn [--until RE]] [--idle MS] [--stable MS] [--pattern RE] [--note] [--human] [--notify] [--timeout 300s]` | first wins by default, `--all` gathers turns or completions |
 | `peek <name> [--screen \| --diff \| --tail N]` | recent output/current screen/changed rows + derived state |
 | `send <name> [--text S] [--key K ...] [--enter]` | literal text / named keys to the current program |
 | `ask a,b "<msg>" [--until RE] [--timeout 300s]` · `tell a,b "<msg>" [--steer]` (`--file F` for long text) | message one or more agents. `ask` waits for answers, `tell` returns delivery outcomes |
