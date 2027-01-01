@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-02
+
+Accompanies pairmux CLI v1.20.0. `wait --done --cmd` with `--pattern`, `--stable` or `--after` needs CLI
+>=1.20.0; an older CLI refuses it with `E_BAD_ARGS`. All earlier guidance keeps its floors.
+
+### Added
+
+- **One wait for a job that runs for hours.** `wait <name> --done --cmd <id> --pattern RE` also finds what
+  the command printed before the wait, and `--after N` goes on from an earlier reply, with no matching
+  line missed or reported twice. `SKILL.md` (rule 9 and the command table), `references/commands.md` and
+  `references/troubleshooting.md`.
+
 ## [0.15.0] - 2026-12-30
 
 Accompanies pairmux CLI v1.18.0. The command ids need CLI >=1.18.0. An older CLI refuses
@@ -522,7 +534,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.15.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.12.0...v0.13.0
