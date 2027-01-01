@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2027-01-02
+
+Accompanies pairmux CLI v1.21.0. `report --file` and `wait --note --until` need CLI >=1.21.0; an older CLI
+refuses them with `E_BAD_ARGS`. All earlier guidance keeps its floors, and `SKILL.md` is unchanged.
+
+### Added
+
+- **A report of many lines.** `pairmux report --file -` takes it from stdin, so that no shell changes its
+  quotes and backticks. `references/commands.md`.
+- `wait <name> --note --until RE` wakes on the note that matches and leaves the others unread.
+
+### Changed
+
+- `references/commands.md` says that `tell` and `ask` type one sentence beside a message which the input
+  box has folded up as a paste: some agents take such a block for material that asks for nothing.
+
 ## [0.16.0] - 2027-01-02
 
 Accompanies pairmux CLI v1.20.0. `wait --done --cmd` with `--pattern`, `--stable` or `--after` needs CLI
@@ -534,7 +550,8 @@ CLIs can use manual skill installation; this skill release does not require new 
   behavior, and covers Bash/zsh hooks, Fish 4+ native OSC 133, Fish-safe sentinel fallback, and doctor
   completion tiers without conflating tiers with envelope modes.
 
-[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.17.0...HEAD
+[0.17.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/treeleaves30760/pairmux-skills/compare/v0.13.0...v0.14.0
